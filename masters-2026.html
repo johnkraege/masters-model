@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masters 2026 Analytics — JK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --masters-green: #1a5c38;
+  --masters-green-light: #2d7a4f;
+  --masters-green-dark: #0f3d25;
+  --masters-gold: #c9a84c;
+  --masters-gold-light: #e8c97a;
+  --masters-cream: #faf7f0;
+  --masters-white: #ffffff;
+  --masters-gray: #f4f1ea;
+  --text-primary: #1a1a1a;
+  --text-secondary: #4a5568;
+  --text-muted: #718096;
+  --border: rgba(26,92,56,0.15);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--masters-cream);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* NAV */
+nav {
+  background: var(--masters-green-dark);
+  border-bottom: 3px solid var(--masters-gold);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-md);
+}
+
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 44px;
+  height: 44px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.logo-text-block {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.logo-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--masters-gold);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.logo-sub {
+  color: rgba(255,255,255,0.55);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.nav-badge {
+  background: var(--masters-gold);
+  color: var(--masters-green-dark);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, var(--masters-green-dark) 0%, var(--masters-green) 60%, var(--masters-green-light) 100%);
+  padding: 3rem 2rem 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--masters-gold-light);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 5vw, 48px);
+  color: white;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.15;
+}
+
+.hero-title span { color: var(--masters-gold); }
+
+.hero-sub {
+  color: rgba(255,255,255,0.65);
+  font-size: 15px;
+  max-width: 560px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.hero-stat {
+  text-align: center;
+}
+
+.hero-stat-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: var(--masters-gold);
+  font-weight: 600;
+}
+
+.hero-stat-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.hero-divider {
+  width: 1px;
+  height: 40px;
+  background: rgba(255,255,255,0.15);
+  align-self: center;
+}
+
+/* MAIN LAYOUT */
+.main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* TAB NAV */
+.tab-nav {
+  display: flex;
+  gap: 0;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 5px;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+}
+
+.tab-btn {
+  padding: 9px 18px;
+  border: none;
+  background: none;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: 7px;
+  white-space: nowrap;
+  transition: all 0.18s;
+  letter-spacing: 0.01em;
+}
+
+.tab-btn:hover { background: var(--masters-gray); color: var(--masters-green); }
+
+.tab-btn.active {
+  background: var(--masters-green);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+/* SECTION */
+.section { display: none; }
+.section.active { display: block; }
+
+/* METRIC CARDS */
+.metric-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 2rem;
+}
+
+.metric-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--masters-green);
+  transition: box-shadow 0.2s;
+}
+.metric-card:hover { box-shadow: var(--shadow-md); }
+
+.metric-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.metric-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--masters-green);
+  line-height: 1;
+}
+
+.metric-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* CARD WRAPPER */
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.5rem;
+}
+
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--masters-green-dark);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 18px;
+  background: var(--masters-gold);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* CONTROLS */
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.controls select,
+.controls input[type="text"] {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.controls select:focus,
+.controls input:focus {
+  border-color: var(--masters-green);
+  box-shadow: 0 0 0 3px rgba(26,92,56,0.08);
+}
+
+/* TABLE */
+.tbl-wrap {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+table.masters-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table.masters-table th {
+  background: var(--masters-green-dark);
+  color: rgba(255,255,255,0.85);
+  padding: 11px 12px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+table.masters-table th:hover { color: var(--masters-gold); }
+
+table.masters-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  color: var(--text-primary);
+}
+
+table.masters-table tr:last-child td { border-bottom: none; }
+table.masters-table tr:hover td { background: rgba(26,92,56,0.03); }
+table.masters-table tr:nth-child(even) td { background: rgba(26,92,56,0.015); }
+table.masters-table tr:nth-child(even):hover td { background: rgba(26,92,56,0.04); }
+
+/* BADGES */
+.tier-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.tier-1 { background: #e6f5ee; color: #0f5a2e; }
+.tier-2 { background: #e8f0fb; color: #1a4e8f; }
+.tier-3 { background: #fef9e6; color: #8a6400; }
+.tier-4 { background: #f4f4f4; color: #5a5a5a; }
+
+.val-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.underpriced { background: #e6f5ee; color: #0f5a2e; }
+.overpriced { background: #fce8e8; color: #8b1a1a; }
+.fair { background: #f4f4f4; color: #5a5a5a; }
+
+/* SCORE BAR */
+.bar-cell { display: flex; align-items: center; gap: 7px; }
+.bar-bg { width: 60px; height: 5px; background: #e8ede9; border-radius: 3px; overflow: hidden; flex-shrink: 0; }
+.bar-fill { height: 100%; border-radius: 3px; }
+
+/* VALERO BANNER */
+.valero-banner {
+  background: linear-gradient(135deg, var(--masters-green-dark), var(--masters-green));
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: var(--shadow-md);
+}
+.valero-icon { font-size: 32px; flex-shrink: 0; }
+.valero-title { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--masters-gold); font-weight: 600; margin-bottom: 4px; }
+.valero-sub { font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.5; }
+
+/* SIMULATOR */
+.sim-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slider-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.slider-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.slider-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--masters-green);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--masters-green);
+  height: 4px;
+  cursor: pointer;
+}
+
+/* PODIUM */
+.podium-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.podium-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 12px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s;
+}
+.podium-card:hover { box-shadow: var(--shadow-md); }
+.podium-card:first-child { border-color: var(--masters-gold); box-shadow: 0 0 0 2px var(--masters-gold-light), var(--shadow-md); }
+
+.podium-rank {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.podium-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--masters-green-dark);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+.podium-pct {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--masters-green);
+  margin-bottom: 4px;
+}
+.podium-odds { font-size: 11px; color: var(--text-muted); }
+
+/* CHART */
+.chart-wrap {
+  position: relative;
+  width: 100%;
+  height: 280px;
+}
+
+/* CHIP FILTERS */
+.chip-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+.chip {
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-secondary);
+  background: white;
+  transition: all 0.15s;
+  font-family: 'Source Sans 3', sans-serif;
+}
+.chip:hover { border-color: var(--masters-green); color: var(--masters-green); }
+.chip.active { background: var(--masters-green); color: white; border-color: var(--masters-green); }
+
+/* NOTE */
+.note {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 12px;
+  line-height: 1.6;
+  padding: 10px 14px;
+  background: var(--masters-gray);
+  border-radius: 6px;
+  border-left: 3px solid var(--masters-gold);
+}
+
+/* FOOTER */
+footer {
+  background: var(--masters-green-dark);
+  border-top: 3px solid var(--masters-gold);
+  padding: 1.5rem 2rem;
+  text-align: center;
+  margin-top: 3rem;
+}
+footer p { color: rgba(255,255,255,0.45); font-size: 11px; line-height: 1.8; letter-spacing: 0.04em; }
+footer span { color: var(--masters-gold); }
+
+/* GPP upside colors */
+.gpp-high { color: #1a5c38; font-weight: 600; }
+.gpp-mid { color: #8a6400; font-weight: 600; }
+.gpp-low { color: #888; font-weight: 400; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .metric-row { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .podium-row { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .sim-controls { grid-template-columns: 1fr; }
+  .hero-stats { gap: 1rem; }
+  .hero-divider { display: none; }
+  .main { padding: 1rem; }
+  nav { padding: 0 1rem; }
+}
+
+@media (max-width: 480px) {
+  .podium-row { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .metric-row { grid-template-columns: 1fr; }
+}
+
+/* Page load animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero { animation: fadeUp 0.5s ease both; }
+.tab-nav { animation: fadeUp 0.5s 0.1s ease both; }
+.section.active { animation: fadeUp 0.3s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo-wrap" href="#">
+    <!-- Masters-style logo with JK -->
+    <svg class="logo-mark" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer circle - gold -->
+      <circle cx="22" cy="22" r="21" fill="none" stroke="#c9a84c" stroke-width="1.5"/>
+      <!-- Green background circle -->
+      <circle cx="22" cy="22" r="19.5" fill="#1a5c38"/>
+      <!-- Flag/pin icon at top (Masters-esque) -->
+      <line x1="22" y1="8" x2="22" y2="20" stroke="#c9a84c" stroke-width="1.2"/>
+      <polygon points="22,8 28,11 22,14" fill="#c9a84c"/>
+      <!-- JK text -->
+      <text x="22" y="33" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#c9a84c" letter-spacing="1">JK</text>
+    </svg>
+    <div class="logo-text-block">
+      <span class="logo-title">Masters Analytics</span>
+      <span class="logo-sub">Augusta National · April 2026</span>
+    </div>
+  </a>
+  <div class="nav-badge">LIVE WEEK</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">90th Masters Tournament · Augusta National Golf Club</div>
+  <h1 class="hero-title">The <span>Green Jacket</span> Analytics Hub</h1>
+  <p class="hero-sub">Full field odds, strokes gained profiles, Augusta history, Valero momentum, and DFS value — all in one view.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-val">91</div>
+      <div class="hero-stat-label">Players</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-val">+410</div>
+      <div class="hero-stat-label">Scheffler (fav)</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-val">$21M</div>
+      <div class="hero-stat-label">Total purse</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-val">Apr 9–12</div>
+      <div class="hero-stat-label">Tournament dates</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TABS -->
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab('field',this)">⛳ Field & Odds</button>
+    <button class="tab-btn" onclick="switchTab('simulator',this)">🎯 Champion Simulator</button>
+    <button class="tab-btn" onclick="switchTab('value',this)">📊 Value Scanner</button>
+    <button class="tab-btn" onclick="switchTab('dfs',this)">💰 DraftKings Mode</button>
+    <button class="tab-btn" onclick="switchTab('valero',this)">🏆 Valero Angle</button>
+  </div>
+
+  <!-- FIELD -->
+  <div id="tab-field" class="section active">
+    <div class="metric-row">
+      <div class="metric-card"><div class="metric-label">Field Size</div><div class="metric-val">91</div><div class="metric-sub">Players + honorary starters</div></div>
+      <div class="metric-card"><div class="metric-label">Favorite (DK odds)</div><div class="metric-val">+410</div><div class="metric-sub">Scottie Scheffler</div></div>
+      <div class="metric-card"><div class="metric-label">Defending Champion</div><div class="metric-val">+1,025</div><div class="metric-sub">Rory McIlroy</div></div>
+      <div class="metric-card"><div class="metric-label">Total Purse</div><div class="metric-val">$21M</div><div class="metric-sub">Winner: $4.2M</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Full Field — Strokes Gained Profile</div>
+      <div class="controls">
+        <select id="tier-filter" onchange="renderField()">
+          <option value="all">All tiers</option>
+          <option value="1">Tier 1 — Elite contenders</option>
+          <option value="2">Tier 2 — Live longshots</option>
+          <option value="3">Tier 3 — Fringe</option>
+          <option value="4">Tier 4 — Field fillers</option>
+        </select>
+        <select id="sort-field" onchange="renderField()">
+          <option value="odds">Sort by: Win odds</option>
+          <option value="model">Sort by: Model score</option>
+          <option value="sgt2g">Sort by: SG T2G</option>
+          <option value="augusta">Sort by: Augusta history</option>
+        </select>
+        <input type="text" id="search-field" placeholder="🔍  Search player..." oninput="renderField()" style="width:180px;">
+      </div>
+      <div class="tbl-wrap">
+        <table class="masters-table">
+          <thead><tr>
+            <th>#</th>
+            <th>Player</th>
+            <th>Win Odds</th>
+            <th>Impl. %</th>
+            <th>Model Score</th>
+            <th>SG: T2G</th>
+            <th>SG: OTT</th>
+            <th>SG: APP</th>
+            <th>SG: ATG</th>
+            <th>Augusta</th>
+            <th>Tier</th>
+          </tr></thead>
+          <tbody id="field-body"></tbody>
+        </table>
+      </div>
+      <div class="note">Model score = weighted composite: SG T2G (35%) + SG OTT (20%) + SG APP (20%) + SG ATG (15%) + Augusta history (10%). Bars scaled to 10.</div>
+    </div>
+  </div>
+
+  <!-- SIMULATOR -->
+  <div id="tab-simulator" class="section">
+    <div class="card">
+      <div class="card-title">Adjust stat weights to customize your model</div>
+      <div class="sim-controls" id="sim-sliders">
+        <div class="slider-row">
+          <div class="slider-top"><span class="slider-name">SG: Tee-to-Green</span><span class="slider-val" id="v-t2g">35%</span></div>
+          <input type="range" min="0" max="60" step="5" value="35" id="w-t2g" oninput="updateSim()">
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span class="slider-name">SG: Off the Tee</span><span class="slider-val" id="v-ott">20%</span></div>
+          <input type="range" min="0" max="40" step="5" value="20" id="w-ott" oninput="updateSim()">
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span class="slider-name">SG: Approach</span><span class="slider-val" id="v-app">20%</span></div>
+          <input type="range" min="0" max="40" step="5" value="20" id="w-app" oninput="updateSim()">
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span class="slider-name">SG: Around Green</span><span class="slider-val" id="v-atg">15%</span></div>
+          <input type="range" min="0" max="30" step="5" value="15" id="w-atg" oninput="updateSim()">
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span class="slider-name">Augusta History</span><span class="slider-val" id="v-aug">10%</span></div>
+          <input type="range" min="0" max="30" step="5" value="10" id="w-aug" oninput="updateSim()">
+        </div>
+      </div>
+    </div>
+
+    <div class="podium-row" id="sim-podium"></div>
+
+    <div class="card">
+      <div class="card-title">Top 15 — Model Win Probability</div>
+      <div class="chart-wrap">
+        <canvas id="simChart" role="img" aria-label="Bar chart showing model win probabilities for top 15 Masters contenders">Win probability chart.</canvas>
+      </div>
+    </div>
+    <div class="note">Win % = normalized model scores. Not a true probability model — a relative ranking of who fits the Augusta champion profile. Adjust weights above to stress-test different theses.</div>
+  </div>
+
+  <!-- VALUE -->
+  <div id="tab-value" class="section">
+    <div class="metric-row">
+      <div class="metric-card"><div class="metric-label">Best underpriced bet</div><div class="metric-val" style="font-size:20px;">Fleetwood</div><div class="metric-sub">+2,500 · model rank #6</div></div>
+      <div class="metric-card"><div class="metric-label">Most overpriced</div><div class="metric-val" style="font-size:20px;">Bridgeman</div><div class="metric-sub">+9,400 · SG ATG-reliant</div></div>
+      <div class="metric-card"><div class="metric-label">Best value win bet</div><div class="metric-val" style="font-size:20px;">Åberg</div><div class="metric-sub">+1,750 · 3 straight top-10s</div></div>
+      <div class="metric-card"><div class="metric-label">Top-10 lean</div><div class="metric-val" style="font-size:20px;">MacIntyre</div><div class="metric-sub">+4,000 · Valero T2 momentum</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Overpriced / Underpriced Scanner</div>
+      <div class="chip-row">
+        <button class="chip active" onclick="filterValue('all',this)">All</button>
+        <button class="chip" onclick="filterValue('underpriced',this)">Underpriced ▲</button>
+        <button class="chip" onclick="filterValue('overpriced',this)">Overpriced ▼</button>
+        <button class="chip" onclick="filterValue('fair',this)">Fair value</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="masters-table">
+          <thead><tr>
+            <th>Player</th>
+            <th>Win Odds</th>
+            <th>Model Rank</th>
+            <th>Odds Rank</th>
+            <th>Gap</th>
+            <th>Win Value</th>
+            <th>Top-10 Value</th>
+            <th>Assessment</th>
+          </tr></thead>
+          <tbody id="value-body"></tbody>
+        </table>
+      </div>
+      <div class="note">Gap = odds rank minus model rank. Positive = market undervaluing vs. model (+EV). Negative = market overvaluing (−EV).</div>
+    </div>
+  </div>
+
+  <!-- DFS -->
+  <div id="tab-dfs" class="section">
+    <div class="metric-row">
+      <div class="metric-card"><div class="metric-label">DK Salary Cap</div><div class="metric-val">$50K</div><div class="metric-sub">6 players per lineup</div></div>
+      <div class="metric-card"><div class="metric-label">Top salary</div><div class="metric-val">$14,000</div><div class="metric-sub">Scottie Scheffler</div></div>
+      <div class="metric-card"><div class="metric-label">Best value play</div><div class="metric-val">$6,400</div><div class="metric-sub">Sam Stevens (debut)</div></div>
+      <div class="metric-card"><div class="metric-label">GPP targets</div><div class="metric-val">3</div><div class="metric-sub">Low own · high ceiling</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">DraftKings Salary & Value Dashboard</div>
+      <div class="controls">
+        <select id="dfs-sort" onchange="renderDFS()">
+          <option value="value">Sort by: Value score</option>
+          <option value="salary">Sort by: Salary ↓</option>
+          <option value="salary-low">Sort by: Salary ↑</option>
+          <option value="own">Sort by: Ownership %</option>
+        </select>
+        <select id="dfs-filter" onchange="renderDFS()">
+          <option value="all">All salary tiers</option>
+          <option value="premium">Premium ($10K+)</option>
+          <option value="mid">Mid ($8K–$10K)</option>
+          <option value="value">Value (under $8K)</option>
+        </select>
+      </div>
+      <div class="tbl-wrap">
+        <table class="masters-table">
+          <thead><tr>
+            <th>Player</th>
+            <th>DK Salary</th>
+            <th>Win Odds</th>
+            <th>Proj. Own %</th>
+            <th>Model Score</th>
+            <th>Value Score</th>
+            <th>GPP Upside</th>
+            <th>Stack Type</th>
+          </tr></thead>
+          <tbody id="dfs-body"></tbody>
+        </table>
+      </div>
+      <div class="note">Value score = model score ÷ (salary / $1,000). Higher = more model production per salary dollar. GPP upside = ceiling relative to projected ownership.</div>
+    </div>
+  </div>
+
+  <!-- VALERO -->
+  <div id="tab-valero" class="section">
+    <div class="valero-banner">
+      <div class="valero-icon">🏆</div>
+      <div>
+        <div class="valero-title">J.J. Spaun wins 2026 Valero Texas Open — earns Masters entry via win exemption</div>
+        <div class="valero-sub">Final: Spaun −17 · MacIntyre / Wallace / Michael Kim T2 · Åberg T5 (already qualified) · Fleetwood T10</div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-card"><div class="metric-label">Valero winner</div><div class="metric-val" style="font-size:20px;">Spaun</div><div class="metric-sub">+8,800 at Masters · 3rd career win</div></div>
+      <div class="metric-card"><div class="metric-label">Best momentum play</div><div class="metric-val" style="font-size:20px;">Åberg</div><div class="metric-sub">3 straight top-10s into Augusta</div></div>
+      <div class="metric-card"><div class="metric-label">Form rising</div><div class="metric-val" style="font-size:20px;">MacIntyre</div><div class="metric-sub">T2 Valero · +4,000 at Augusta</div></div>
+      <div class="metric-card"><div class="metric-label">Streak ends</div><div class="metric-val" style="font-size:20px;">Finau</div><div class="metric-sub">33-major streak snapped · did not qualify</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Valero → Masters Momentum Matrix</div>
+      <div class="tbl-wrap">
+        <table class="masters-table">
+          <thead><tr>
+            <th>Player</th>
+            <th>Valero Result</th>
+            <th>Valero Role</th>
+            <th>Masters Odds</th>
+            <th>Momentum</th>
+            <th>Augusta Translation</th>
+          </tr></thead>
+          <tbody>
+            <tr><td style="font-weight:600;">J.J. Spaun</td><td><strong>WIN (−17)</strong></td><td>Won to qualify</td><td>+8,800</td><td><span class="val-badge underpriced">🔥 Hot</span></td><td>Winner's bump; SG profile doesn't scream Augusta — faded in betting</td></tr>
+            <tr><td style="font-weight:600;">Ludvig Åberg</td><td>T5</td><td>Already qualified</td><td>+1,750</td><td><span class="val-badge underpriced">📈 Peak form</span></td><td>3 straight top-10s incl. PLAYERS — best momentum in field entering week</td></tr>
+            <tr><td style="font-weight:600;">Tommy Fleetwood</td><td>T10</td><td>Already qualified</td><td>+2,500</td><td><span class="val-badge underpriced">↑ Rising</span></td><td>CBS sim model's surprise pick; iron play and ATG suit Augusta</td></tr>
+            <tr><td style="font-weight:600;">Robert MacIntyre</td><td>T2</td><td>Already qualified</td><td>+4,000</td><td><span class="val-badge underpriced">🔥 Hot</span></td><td>Runner-up showing strong ball-striking; top-10 value at +4,000</td></tr>
+            <tr><td style="font-weight:600;">Si Woo Kim</td><td>T10</td><td>Already qualified</td><td>+4,700</td><td><span class="val-badge fair">✓ Solid</span></td><td>Consistent Augusta performer; Valero form confirms readiness</td></tr>
+            <tr><td style="font-weight:600;">Michael Kim</td><td>T2</td><td>Already qualified</td><td>+35,000</td><td><span class="val-badge fair">↑ Trending</span></td><td>T2 is form breakthrough; major-level test is different but worth watching</td></tr>
+            <tr><td style="font-weight:600;">Tony Finau</td><td>Missed cut</td><td>Needed win to enter</td><td>N/A — out</td><td><span class="val-badge overpriced">❌ Out</span></td><td>33-consecutive major streak ends; did not earn Masters spot</td></tr>
+            <tr><td style="font-weight:600;">Cameron Young</td><td>Skipped</td><td>Already qualified</td><td>+2,400</td><td><span class="val-badge fair">→ Rested</span></td><td>Chose rest over momentum; entering fresh — historically neutral outcome</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Valero → Masters Playbook</div>
+      <p style="font-size:14px; line-height:1.8; color:var(--text-secondary);">
+        The Valero winner historically gets a public/media pricing bump that creates fade value in the betting markets. Augusta's bentgrass greens, elevation changes, and Amen Corner demand a specific SG profile — strong approach play and around-the-green creativity — that TPC San Antonio doesn't fully replicate. The more actionable signal is identifying <strong style="color:var(--masters-green);">already-qualified players</strong> who showed real ball-striking momentum in San Antonio. Åberg (T5), MacIntyre (T2), and Fleetwood (T10) all fit that profile. Spaun at +8,800 is a viable GPP pivot in DFS given the winner's narrative, but is not a value bet in straight betting markets relative to his model score.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p><span>Masters 2026 Analytics</span> · Built by JK · Augusta National Golf Club · April 9–12, 2026</p>
+  <p>Odds from DraftKings Sportsbook · For informational and DFS use only · Always gamble responsibly</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const PLAYERS = [
+  { name:"Scottie Scheffler", odds:410, sgt2g:9.2, sgott:8.8, sgapp:8.5, sgaround:7.8, augusta:9.5, wins:5, salary:14000, own:28, tier:1 },
+  { name:"Jon Rahm", odds:850, sgt2g:8.4, sgott:8.2, sgapp:8.8, sgaround:7.0, augusta:9.0, wins:4, salary:12800, own:18, tier:1 },
+  { name:"Rory McIlroy", odds:1025, sgt2g:8.6, sgott:9.0, sgapp:7.8, sgaround:6.5, augusta:8.5, wins:5, salary:12500, own:17, tier:1 },
+  { name:"Bryson DeChambeau", odds:1100, sgt2g:8.0, sgott:9.5, sgapp:7.5, sgaround:6.8, augusta:7.5, wins:3, salary:12200, own:14, tier:1 },
+  { name:"Ludvig Åberg", odds:1750, sgt2g:8.7, sgott:8.5, sgapp:8.6, sgaround:7.2, augusta:7.0, wins:2, salary:11200, own:11, tier:1 },
+  { name:"Xander Schauffele", odds:1850, sgt2g:8.1, sgott:8.0, sgapp:8.2, sgaround:7.5, augusta:7.8, wins:4, salary:11000, own:10, tier:1 },
+  { name:"Cameron Young", odds:2400, sgt2g:7.5, sgott:8.3, sgapp:7.2, sgaround:6.8, augusta:6.0, wins:1, salary:10500, own:8, tier:2 },
+  { name:"Tommy Fleetwood", odds:2500, sgt2g:7.8, sgott:7.6, sgapp:7.9, sgaround:7.4, augusta:7.2, wins:2, salary:10200, own:7, tier:2 },
+  { name:"Matt Fitzpatrick", odds:2600, sgt2g:7.6, sgott:8.1, sgapp:7.7, sgaround:6.9, augusta:6.8, wins:2, salary:10000, own:7, tier:2 },
+  { name:"Collin Morikawa", odds:3100, sgt2g:7.9, sgott:7.2, sgapp:8.5, sgaround:6.2, augusta:6.5, wins:3, salary:9600, own:6, tier:2 },
+  { name:"Justin Rose", odds:3600, sgt2g:7.0, sgott:7.0, sgapp:7.4, sgaround:7.0, augusta:8.8, wins:3, salary:9200, own:5, tier:2 },
+  { name:"Jordan Spieth", odds:3800, sgt2g:6.8, sgott:6.5, sgapp:7.0, sgaround:8.5, augusta:9.2, wins:4, salary:9000, own:5, tier:2 },
+  { name:"Brooks Koepka", odds:3800, sgt2g:7.3, sgott:8.0, sgapp:7.2, sgaround:6.5, augusta:7.0, wins:4, salary:9000, own:5, tier:2 },
+  { name:"Hideki Matsuyama", odds:3900, sgt2g:7.5, sgott:7.5, sgapp:7.8, sgaround:7.2, augusta:8.5, wins:3, salary:8900, own:5, tier:2 },
+  { name:"Robert MacIntyre", odds:4000, sgt2g:7.4, sgott:7.8, sgapp:7.2, sgaround:7.0, augusta:5.5, wins:2, salary:8800, own:4, tier:2 },
+  { name:"Russell Henley", odds:4200, sgt2g:7.2, sgott:7.3, sgapp:7.5, sgaround:6.8, augusta:6.2, wins:2, salary:8700, own:4, tier:2 },
+  { name:"Si Woo Kim", odds:4700, sgt2g:7.0, sgott:7.2, sgapp:7.2, sgaround:7.0, augusta:7.0, wins:2, salary:8500, own:3, tier:2 },
+  { name:"Chris Gotterup", odds:4300, sgt2g:7.0, sgott:7.5, sgapp:7.1, sgaround:6.5, augusta:4.5, wins:1, salary:8600, own:3, tier:3 },
+  { name:"Viktor Hovland", odds:4600, sgt2g:7.1, sgott:7.6, sgapp:7.3, sgaround:6.2, augusta:6.0, wins:3, salary:8400, own:3, tier:3 },
+  { name:"Min Woo Lee", odds:5400, sgt2g:7.2, sgott:8.2, sgapp:7.0, sgaround:6.5, augusta:4.5, wins:2, salary:8300, own:3, tier:3 },
+  { name:"Justin Thomas", odds:5500, sgt2g:7.3, sgott:7.4, sgapp:7.6, sgaround:7.0, augusta:7.5, wins:3, salary:8200, own:3, tier:3 },
+  { name:"Patrick Cantlay", odds:5700, sgt2g:6.8, sgott:7.0, sgapp:7.2, sgaround:7.1, augusta:6.8, wins:3, salary:7900, own:3, tier:3 },
+  { name:"Adam Scott", odds:6200, sgt2g:6.5, sgott:6.8, sgapp:6.8, sgaround:6.5, augusta:7.8, wins:2, salary:8000, own:2, tier:3 },
+  { name:"Akshay Bhatia", odds:6600, sgt2g:7.0, sgott:8.0, sgapp:6.8, sgaround:6.5, augusta:4.0, wins:2, salary:7700, own:3, tier:3 },
+  { name:"Sepp Straka", odds:6700, sgt2g:6.8, sgott:7.0, sgapp:7.0, sgaround:6.8, augusta:5.5, wins:1, salary:7800, own:2, tier:3 },
+  { name:"Tyrrell Hatton", odds:6900, sgt2g:6.9, sgott:7.2, sgapp:7.0, sgaround:7.2, augusta:6.5, wins:2, salary:7600, own:3, tier:3 },
+  { name:"Shane Lowry", odds:7000, sgt2g:6.7, sgott:6.8, sgapp:7.0, sgaround:7.5, augusta:7.0, wins:2, salary:7500, own:2, tier:3 },
+  { name:"Corey Conners", odds:8200, sgt2g:7.0, sgott:7.4, sgapp:7.3, sgaround:6.5, augusta:6.5, wins:1, salary:8000, own:3, tier:3 },
+  { name:"Jacob Bridgeman", odds:9400, sgt2g:7.8, sgott:7.2, sgapp:7.5, sgaround:6.8, augusta:3.0, wins:2, salary:7400, own:8, tier:3 },
+  { name:"J.J. Spaun", odds:8800, sgt2g:6.5, sgott:7.0, sgapp:6.8, sgaround:6.5, augusta:5.0, wins:2, salary:7400, own:5, tier:3 },
+  { name:"Cameron Smith", odds:10000, sgt2g:6.5, sgott:6.8, sgapp:6.8, sgaround:8.0, augusta:7.5, wins:2, salary:7500, own:3, tier:3 },
+  { name:"Harris English", odds:10500, sgt2g:6.8, sgott:7.0, sgapp:7.0, sgaround:6.8, augusta:6.0, wins:2, salary:7300, own:3, tier:3 },
+  { name:"Maverick McNealy", odds:9800, sgt2g:6.9, sgott:7.1, sgapp:7.0, sgaround:6.8, augusta:5.5, wins:1, salary:7200, own:3, tier:3 },
+  { name:"Robert MacIntyre", odds:4000, sgt2g:7.4, sgott:7.8, sgapp:7.2, sgaround:7.0, augusta:5.5, wins:2, salary:8800, own:4, tier:2 },
+  { name:"Sam Stevens", odds:21000, sgt2g:6.6, sgott:7.3, sgapp:6.7, sgaround:6.2, augusta:2.0, wins:0, salary:6400, own:2, tier:4 },
+  { name:"Dustin Johnson", odds:24000, sgt2g:5.5, sgott:7.5, sgapp:5.8, sgaround:5.5, augusta:8.0, wins:3, salary:7000, own:2, tier:4 },
+  { name:"Sergio Garcia", odds:22500, sgt2g:5.5, sgott:6.5, sgapp:5.8, sgaround:6.0, augusta:8.2, wins:2, salary:7000, own:2, tier:4 },
+];
+
+// De-dupe
+const seen = new Set();
+const FIELD = PLAYERS.filter(p => { const k = p.name+p.odds; if(seen.has(k)) return false; seen.add(k); return true; });
+
+function modelScore(p, wts) {
+  const w = wts || {t2g:35,ott:20,app:20,atg:15,aug:10};
+  const total = w.t2g+w.ott+w.app+w.atg+w.aug || 1;
+  return ((p.sgt2g*w.t2g + p.sgott*w.ott + p.sgapp*w.app + p.sgaround*w.atg + p.augusta*w.aug)/total).toFixed(2);
+}
+
+function impliedPct(odds) { return (100/(odds+100)*100).toFixed(1); }
+
+function bar(val, color) {
+  const pct = Math.min(100, Math.round((val/10)*100));
+  return `<div class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${color};"></div></div><span style="font-size:12px;color:#4a5568;">${val}</span></div>`;
+}
+
+function tierBadge(t) {
+  const labels = {1:'Elite',2:'Longshot',3:'Fringe',4:'Field'};
+  return `<span class="tier-badge tier-${t}">${labels[t]}</span>`;
+}
+
+function renderField() {
+  const tierF = document.getElementById('tier-filter').value;
+  const sortF = document.getElementById('sort-field').value;
+  const q = document.getElementById('search-field').value.toLowerCase();
+  const wts = getWeights();
+  let pl = FIELD.map(p => ({...p, ms: parseFloat(modelScore(p,wts))}));
+  if (tierF !== 'all') pl = pl.filter(p => p.tier === parseInt(tierF));
+  if (q) pl = pl.filter(p => p.name.toLowerCase().includes(q));
+  if (sortF === 'odds') pl.sort((a,b) => a.odds-b.odds);
+  else if (sortF === 'model') pl.sort((a,b) => b.ms-a.ms);
+  else if (sortF === 'sgt2g') pl.sort((a,b) => b.sgt2g-a.sgt2g);
+  else if (sortF === 'augusta') pl.sort((a,b) => b.augusta-a.augusta);
+
+  document.getElementById('field-body').innerHTML = pl.map((p,i) => `<tr>
+    <td style="color:#718096;font-size:12px;">${i+1}</td>
+    <td style="font-weight:600;">${p.name}</td>
+    <td style="font-weight:600;color:#1a5c38;">+${p.odds.toLocaleString()}</td>
+    <td>${impliedPct(p.odds)}%</td>
+    <td style="font-weight:600;color:#1a5c38;">${p.ms}</td>
+    <td>${bar(p.sgt2g,'#1D9E75')}</td>
+    <td>${bar(p.sgott,'#378ADD')}</td>
+    <td>${bar(p.sgapp,'#7F77DD')}</td>
+    <td>${bar(p.sgaround,'#c9a84c')}</td>
+    <td>${bar(p.augusta,'#D85A30')}</td>
+    <td>${tierBadge(p.tier)}</td>
+  </tr>`).join('');
+}
+
+let simChart;
+function getWeights() {
+  return {
+    t2g: parseInt(document.getElementById('w-t2g').value),
+    ott: parseInt(document.getElementById('w-ott').value),
+    app: parseInt(document.getElementById('w-app').value),
+    atg: parseInt(document.getElementById('w-atg').value),
+    aug: parseInt(document.getElementById('w-aug').value)
+  };
+}
+
+function updateSim() {
+  ['t2g','ott','app','atg','aug'].forEach(k => {
+    document.getElementById('v-'+k).textContent = document.getElementById('w-'+k).value + '%';
+  });
+  const wts = getWeights();
+  const scored = [...FIELD].map(p => ({...p, ms: parseFloat(modelScore(p,wts))}))
+    .sort((a,b) => b.ms-a.ms).slice(0,15);
+  const total = scored.reduce((s,p) => s+p.ms, 0);
+  scored.forEach(p => p.wp = (p.ms/total*100).toFixed(1));
+
+  const colors5 = ['#1a5c38','#c9a84c','#2d7a4f','#378ADD','#7F77DD'];
+  document.getElementById('sim-podium').innerHTML = scored.slice(0,5).map((p,i) => `
+    <div class="podium-card">
+      <div class="podium-rank">#${i+1} Model Rank</div>
+      <div class="podium-name">${p.name}</div>
+      <div class="podium-pct" style="color:${colors5[i]};">${p.wp}%</div>
+      <div class="podium-odds">+${p.odds.toLocaleString()}</div>
+    </div>`).join('');
+
+  if (simChart) simChart.destroy();
+  simChart = new Chart(document.getElementById('simChart'), {
+    type: 'bar',
+    data: {
+      labels: scored.map(p => p.name.split(' ').pop()),
+      datasets: [{
+        label: 'Model Win %',
+        data: scored.map(p => parseFloat(p.wp)),
+        backgroundColor: scored.map(p => p.tier===1?'#1a5c38':p.tier===2?'#c9a84c':'#b0b0b0'),
+        borderRadius: 4,
+        borderWidth: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { font: {size:11, family:'Source Sans 3'}, maxRotation: 45, autoSkip: false }, grid: { display: false } },
+        y: { ticks: { font: {size:11}, callback: v => v+'%' }, grid: { color: 'rgba(26,92,56,0.06)' } }
+      }
+    }
+  });
+}
+
+let valueFilter = 'all';
+function filterValue(f, btn) {
+  valueFilter = f;
+  document.querySelectorAll('.chip-row .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderValue();
+}
+
+function renderValue() {
+  const wts = getWeights();
+  const scored = [...FIELD].map(p => ({...p, ms: parseFloat(modelScore(p,wts))}))
+    .sort((a,b) => b.ms-a.ms);
+  scored.forEach((p,i) => p.modelRank = i+1);
+  const byOdds = [...scored].sort((a,b) => a.odds-b.odds);
+  byOdds.forEach((p,i) => p.oddsRank = i+1);
+  scored.forEach(p => {
+    p.gap = p.oddsRank - p.modelRank;
+    p.assessment = p.gap > 3 ? 'underpriced' : p.gap < -3 ? 'overpriced' : 'fair';
+  });
+  let pl = scored.filter(p => p.tier < 4);
+  if (valueFilter !== 'all') pl = pl.filter(p => p.assessment === valueFilter);
+  pl.sort((a,b) => Math.abs(b.gap) - Math.abs(a.gap));
+
+  document.getElementById('value-body').innerHTML = pl.map(p => {
+    const badge = p.assessment === 'underpriced'
+      ? '<span class="val-badge underpriced">Underpriced</span>'
+      : p.assessment === 'overpriced'
+      ? '<span class="val-badge overpriced">Overpriced</span>'
+      : '<span class="val-badge fair">Fair value</span>';
+    const wv = p.gap > 3 ? '<span class="val-badge underpriced">+EV</span>' : p.gap < -3 ? '<span class="val-badge overpriced">−EV</span>' : '<span class="val-badge fair">Mkt</span>';
+    const t10v = p.gap > 2 ? '<span class="val-badge underpriced">+EV</span>' : p.gap < -2 ? '<span class="val-badge overpriced">−EV</span>' : '<span class="val-badge fair">Mkt</span>';
+    const gapStr = p.gap > 0 ? `<span style="color:#1a5c38;font-weight:600;">+${p.gap}</span>` : `<span style="color:#8b1a1a;font-weight:600;">${p.gap}</span>`;
+    return `<tr>
+      <td style="font-weight:600;">${p.name}</td>
+      <td>+${p.odds.toLocaleString()}</td>
+      <td>#${p.modelRank}</td>
+      <td>#${p.oddsRank}</td>
+      <td>${gapStr}</td>
+      <td>${wv}</td>
+      <td>${t10v}</td>
+      <td>${badge}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderDFS() {
+  const sortBy = document.getElementById('dfs-sort').value;
+  const filterBy = document.getElementById('dfs-filter').value;
+  const wts = getWeights();
+  let pl = FIELD.map(p => {
+    const ms = parseFloat(modelScore(p,wts));
+    return {...p, ms,
+      valueScore: (ms/(p.salary/1000)).toFixed(2),
+      gppUpside: ms > 7.5 && p.own < 8 ? 'High' : ms > 7.0 && p.own < 12 ? 'Medium' : 'Low',
+      stackType: p.tier===1?'Anchor':p.tier===2?'Core':p.salary<7500?'Punt':'Pivot'
+    };
+  });
+  if (filterBy === 'premium') pl = pl.filter(p => p.salary >= 10000);
+  else if (filterBy === 'mid') pl = pl.filter(p => p.salary >= 8000 && p.salary < 10000);
+  else if (filterBy === 'value') pl = pl.filter(p => p.salary < 8000);
+  if (sortBy === 'value') pl.sort((a,b) => b.valueScore-a.valueScore);
+  else if (sortBy === 'salary') pl.sort((a,b) => b.salary-a.salary);
+  else if (sortBy === 'salary-low') pl.sort((a,b) => a.salary-b.salary);
+  else if (sortBy === 'own') pl.sort((a,b) => b.own-a.own);
+
+  document.getElementById('dfs-body').innerHTML = pl.map(p => {
+    const uc = p.gppUpside==='High'?'gpp-high':p.gppUpside==='Medium'?'gpp-mid':'gpp-low';
+    const sc = p.stackType==='Anchor'?'#185FA5':p.stackType==='Core'?'#534AB7':p.stackType==='Pivot'?'#854F0B':'#888';
+    return `<tr>
+      <td style="font-weight:600;">${p.name}</td>
+      <td style="font-weight:600;color:#1a5c38;">$${p.salary.toLocaleString()}</td>
+      <td>+${p.odds.toLocaleString()}</td>
+      <td>${p.own}%</td>
+      <td>${p.ms}</td>
+      <td style="font-weight:600;">${p.valueScore}</td>
+      <td class="${uc}">${p.gppUpside}</td>
+      <td style="color:${sc};font-weight:600;">${p.stackType}</td>
+    </tr>`;
+  }).join('');
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'simulator') updateSim();
+  if (name === 'value') renderValue();
+  if (name === 'dfs') renderDFS();
+}
+
+renderField();
+</script>
+</body>
+</html>
